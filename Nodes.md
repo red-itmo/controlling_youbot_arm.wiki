@@ -2,25 +2,25 @@
 Нода - контроллер движения. Ради ее создания и существует весь этот проект. Она дает возможность (пока, правда, в перспективе, потому что на данный момент нода еще не дописана) заставлять робота принимать желаемую конфигурацию и проводить его собственный схват по задаваемой параметризованной временем траектории.
 
 ### Подписана на топики
-* joint\_states ([sensor\_msgs/JointStates](http://docs.ros.org/api/sensor_msgs/html/msg/JointState.html))
+* joint_states ([sensor_msgs/JointStates](http://docs.ros.org/api/sensor_msgs/html/msg/JointState.html))
 
     С данного топика нода получает информацию о текущем состоянии робота, а именно значения для углов, скоростей и моментов в его сочленениях.
 
-* target\_pose ([brics\_actuator/JointPositions](http://docs.ros.org/hydro/api/brics_actuator/html/msg/JointPositions.html))
+* target_pose ([brics_actuator/JointPositions](http://docs.ros.org/hydro/api/brics_actuator/html/msg/JointPositions.html))
 
     Через данный топик ноде отправляются задания на перевод робота в желаемую конфигурацию.
 
 ### Публикует в топики
-* arm\_1/arm\_controller/torques\_command ([brics\_actuator/JointTorques](http://docs.ros.org/indigo/api/brics_actuator/html/msg/JointTorques.html))
+* arm_1/arm_controller/torques_command ([brics_actuator/JointTorques](http://docs.ros.org/indigo/api/brics_actuator/html/msg/JointTorques.html))
 
     В данный топик нода отправляет управляющие роботом сигналы - желаемые значения моментов на его приводах.
 
 ### Параметры
-* ~pose\_regulation/kp (list of doubles, default: [1.0, 1.0, 1.0, 1.0, 1.0])
+* ~pose_regulation/kp (list of doubles, default: [1.0, 1.0, 1.0, 1.0, 1.0])
 
     Значения для диагональных элементов матрицы Kp, входящей в выражение для расчета управляющих моментов в задаче достижения роботом желаемой конфигурации.
 
-* ~pose\_regulation/kd (list of doubles, default: [1.0, 1.0, 1.0, 1.0, 1.0])
+* ~pose_regulation/kd (list of doubles, default: [1.0, 1.0, 1.0, 1.0, 1.0])
 
     Значения для диагональных элементов матрицы Kd, входящей в выражение для расчета управляющих моментов в задаче достижения роботом желаемой конфигурации.
 
@@ -34,81 +34,81 @@
     Полученный в данном топике массив из 5 значений нода перетоправляет в топик target_pose как углы, которые должны быть обеспечены в сочленениях робота.
 
 ### Публикует в топики
-* target_pose ([brics\_actuator/JointPositions](http://docs.ros.org/hydro/api/brics_actuator/html/msg/JointPositions.html))
+* target_pose ([brics_actuator/JointPositions](http://docs.ros.org/hydro/api/brics_actuator/html/msg/JointPositions.html))
 
     В данный топик нода переотправляет те значения для углов в сочленениях робота, которые она получила в топике simple_pose.
 
 
-## make\_poses\_list.py
-Нода предназначена для создания текстового файла, содержающего значения для углов в сочленениях робота, соответствующих позициям (конфигурациям), которые должен пройти робот под управлением ноды collect\_ident\_data.py. Также нода позволяет провести псевдосимуляцию данного процесса (прохождения роботом через позиции (конфигурации), записанные в упомянутый файл).
+## make_poses_list.py
+Нода предназначена для создания текстового файла, содержающего значения для углов в сочленениях робота, соответствующих позициям (конфигурациям), которые должен пройти робот под управлением ноды collect_ident_data.py. Также нода позволяет провести псевдосимуляцию данного процесса (прохождения роботом через позиции (конфигурации), записанные в упомянутый файл).
 
 ### Подписана на топики
-* joint\_states ([sensor\_msgs/JointStates](http://docs.ros.org/api/sensor_msgs/html/msg/JointState.html))
+* joint_states ([sensor_msgs/JointStates](http://docs.ros.org/api/sensor_msgs/html/msg/JointState.html))
 
-    С данного топика нода получает информацию о текущих значениях углов в сочленениях робота или его urdf модели, "управляемой" нодой [joint\_state\_publisher](http://wiki.ros.org/joint_state_publisher).
+    С данного топика нода получает информацию о текущих значениях углов в сочленениях робота или его urdf модели, "управляемой" нодой [joint_state_publisher](http://wiki.ros.org/joint_state_publisher).
 
 ### Публикует в топики
-* poses/joint\_states ([sensor\_msgs/JointStates](http://docs.ros.org/api/sensor_msgs/html/msg/JointState.html))
+* poses/joint_states ([sensor_msgs/JointStates](http://docs.ros.org/api/sensor_msgs/html/msg/JointState.html))
 
-    В данный топик во время упомянутой выше псевдосимуляции нода отправляет информацию об углах в сочленениях робота. Подразумевается, что этот топик указан в параметре source\_list запущенной ноды [joint\_state\_publisher](http://wiki.ros.org/joint_state_publisher).
+    В данный топик во время упомянутой выше псевдосимуляции нода отправляет информацию об углах в сочленениях робота. Подразумевается, что этот топик указан в параметре source_list запущенной ноды [joint_state_publisher](http://wiki.ros.org/joint_state_publisher).
 
 ### Предоставляемые сервисы
-* add\_pose ([std\_srvs/Trigger](http://docs.ros.org/jade/api/std_srvs/html/srv/Trigger.html))
+* add_pose ([std_srvs/Trigger](http://docs.ros.org/jade/api/std_srvs/html/srv/Trigger.html))
 
     Обращение пользователя к данному сервису вызывает запись текущей позиции (конфигурации) робота в упомянутый выше  текстовый файл.
 
-* show\_poses ([std\_srvs/Empty](http://docs.ros.org/kinetic/api/std_srvs/html/srv/Empty.html))
+* show_poses ([std_srvs/Empty](http://docs.ros.org/kinetic/api/std_srvs/html/srv/Empty.html))
 
     Запрос, отправленный на данный сервис, начинает упомянутый выше процесс псевдосимуляции.
 
 ### Параметры
-* ~file\_with\_poses (string, default: "poses.txt")
+* ~file_with_poses (string, default: "poses.txt")
 
     Имя выше упомянутого текстового файла.
 
 
-## collect\_ident\_data.py
+## collect_ident_data.py
 Во-первых, данная нода "заставляет" манипулятор последовательно пройти через позиции (конфигурации), указанные в текстовом файле, имя которого передается ноде через один из ее параметров. Во-вторых, во время указанного движения робота она записывает значения углов, скоростей и моментов в его сочленениях в другой текстовый файл. В-третьих, по завершении описанных выше действий нода возвращает робота в его стартовую позицию ([embryo position](http://www.youbot-store.com/wiki/index.php/Move\_the\_arm\_in\_startup\_(embryo)\_position)).
 
 
 ### Подписана на топики
-* joint\_states ([sensor\_msgs/JointStates](http://docs.ros.org/api/sensor_msgs/html/msg/JointState.html))
+* joint_states ([sensor_msgs/JointStates](http://docs.ros.org/api/sensor_msgs/html/msg/JointState.html))
 
     С данного топика нода получает информацию о текущих значениях углов, скоростей и моментов в сочленениях робота с тем, чтобы записать их во второй из упомянутых выше файлов.
 
 ### Публикует в топики
-* arm\_1/arm\_controller/position\_command ([brics\_actuator/JointPositions](http://docs.ros.org/hydro/api/brics_actuator/html/msg/JointPositions.html))
+* arm_1/arm_controller/position_command ([brics_actuator/JointPositions](http://docs.ros.org/hydro/api/brics_actuator/html/msg/JointPositions.html))
 
     В данный топик нода отправляет команды на переход робота в ту или иную позицию (конфигурацию).
 
 
 ### Предоставляемые сервисы
-* make\_movements ([std\_srvs/Empty](http://docs.ros.org/kinetic/api/std_srvs/html/srv/Empty.html))
+* make_movements ([std_srvs/Empty](http://docs.ros.org/kinetic/api/std_srvs/html/srv/Empty.html))
 
     Вызов данного сервиса начинает описанные выше процессы: движение робота через желаемые позиции и запись описывающей его состояние информации в текстовый файл.
 
 ### Параметры
-* ~file\_with\_poses (string, default: "poses.txt")
+* ~file_with_poses (string, default: "poses.txt")
 
     Имя текстового файла, содержащего значения углов, соответствующих желаемым позициям (конфигурациям) робота.
 
-* ~file\_with\_data (string, default: "data.txt")
+* ~file_with_data (string, default: "data.txt")
 
     Имя текстового файла, в который данная нода будет записывать значения для углов, скоростей и моментов в сочленениях робота во время его движения.
 
 
 ## fk_test.py
-Нода служит для проверки правильности работы решателя ПЗК из libs.kinematics. При своей работе в каждый момент времени она считывает информацию о текущих значениях углов в сочленениях робота или его urdf модели, "управляемой" нодой [joint\_state\_publisher](http://wiki.ros.org/joint_state_publisher), решает ПЗК с помощью обращения к libs.kinematics и на основании полученного решения размещает (с учетом ориентации) сисктему координат test\_box в том месте, где, как это следует из результатов решения ПЗК, находится конец пальцев схвата.
+Нода служит для проверки правильности работы решателя ПЗК из libs.kinematics. При своей работе в каждый момент времени она считывает информацию о текущих значениях углов в сочленениях робота или его urdf модели, "управляемой" нодой [joint_state_publisher](http://wiki.ros.org/joint_state_publisher), решает ПЗК с помощью обращения к libs.kinematics и на основании полученного решения размещает (с учетом ориентации) сисктему координат test_box в том месте, где, как это следует из результатов решения ПЗК, находится конец пальцев схвата.
 
 ### Подписана на топики
-* joint\_states ([sensor\_msgs/JointStates](http://docs.ros.org/api/sensor_msgs/html/msg/JointState.html))
+* joint_states ([sensor_msgs/JointStates](http://docs.ros.org/api/sensor_msgs/html/msg/JointState.html))
 
     Из данного топика нода берет информацию о текущих значениях углов в сочленениях робота.
 
 ### Требуемая информация о tf преобразованиях
-* ground\_link --> <одна из систем координат манипулятора >
+* ground_link --> <одна из систем координат манипулятора >
 
-    Нода использует решение ПЗК для трансляции (broadcasting) преобразования между системами координат ground\_link (соответствует Ox0y0z0) и test\_box (соответствует Ox5y5z5). Следовательно, для корректного отображения результатов ее работы ROS должен знать, где находится система координат ground\_link относительно манипулятора.
+    Нода использует решение ПЗК для трансляции (broadcasting) преобразования между системами координат ground_link (соответствует Ox0y0z0) и test_box (соответствует Ox5y5z5). Следовательно, для корректного отображения результатов ее работы ROS должен знать, где находится система координат ground_link относительно манипулятора.
 
 ### Обеспечиваемая информация о tf преобразованиях
 * ground_link --> test_box
@@ -117,22 +117,22 @@
 
 
 ## ik_server.py
-Представляет собой одну из нод, служащих для проверки правильности работы решателя ОЗК из libs.kinematics. Данная нода при получении запроса в сервисе ik решает ОЗК с помощью обращения к libs.kinematics и использует полученное решение для формирования и последующей отправки сообщения в топик joint\_states.
+Представляет собой одну из нод, служащих для проверки правильности работы решателя ОЗК из libs.kinematics. Данная нода при получении запроса в сервисе ik решает ОЗК с помощью обращения к libs.kinematics и использует полученное решение для формирования и последующей отправки сообщения в топик joint_states.
 
 ### Публикует в топики
-* joint\_states ([sensor\_msgs/JointStates](http://docs.ros.org/api/sensor_msgs/html/msg/JointState.html))
+* joint_states ([sensor_msgs/JointStates](http://docs.ros.org/api/sensor_msgs/html/msg/JointState.html))
 
     В этот топик нода отправляет информацию о найденном решении ОЗК (если таковое, конечно, было получено).
 
 ### Предоставляемые сервисы
-* ik ([youbot\_arm\_control/IK](https://github.com/mrclient/robotics_report/blob/software_develop/ros_packages/youbot_arm_control/srv/IK.srv))
+* ik ([youbot_arm_control/IK](https://github.com/mrclient/robotics_report/blob/software_develop/ros_packages/youbot_arm_control/srv/IK.srv))
 
     В качестве реакции на вызов данного сервиса нода пытается решить ОЗК относительно полученных при запросе позиции и ориентации. Об успехе или провале поиска решения нода отчитывается в ответном сообщении запроса.
 
 ### Требуемая информация о tf преобразованиях
-* ground\_link ) --> < одна из систем координат манипулятора >
+* ground_link ) --> < одна из систем координат манипулятора >
 
-    Полученные при запросе к сервису ik позицию и ориентацию для большего удобства отладки нода использует в том числе и для трансляции (broadcasting) преобразования между системами координат ground\_link (соответствует Ox0y0z0) и test\_box (соответствует Ox5y5z5).
+    Полученные при запросе к сервису ik позицию и ориентацию для большего удобства отладки нода использует в том числе и для трансляции (broadcasting) преобразования между системами координат ground_link (соответствует Ox0y0z0) и test_box (соответствует Ox5y5z5).
 
 ### Обеспечиваемая информация о tf преобразованиях
 * ground_link --> test_box
@@ -158,7 +158,7 @@
     В данный топик нода во все время своей работы публикует описанную выше траекторию.
 
 ### Требуемая информация о tf преобразованиях
-* ground\_link --> < одна из систем координат манипулятора >
+* ground_link --> < одна из систем координат манипулятора >
 
     В качестве отсчетной системы координат в сообщениях, отправляемых в топик decart_trajectory, нода использует систему координат ground_link (соответствует 0x0y0z0). Следовательно, может быть необходимо указать, как последняя расположена относительно систем координат мнипулятора.
 
@@ -229,6 +229,6 @@
     В данный топик во время упомянутой выше симуляции нода отправляет информацию об углах в сочленениях робота. Подразумевается, что этот топик указан в параметре source_list запущенной ноды [joint_state_publisher](http://wiki.ros.org/joint_state_publisher).
 
 ### Предоставляемые сервисы
-* show_trajectory ([std\_srvs/Trigger](http://docs.ros.org/jade/api/std_srvs/html/srv/Trigger.html))
+* show_trajectory ([std_srvs/Trigger](http://docs.ros.org/jade/api/std_srvs/html/srv/Trigger.html))
 
     После отправки запроса на данный сервис нода начинает описанный выше процесс симуляции.
