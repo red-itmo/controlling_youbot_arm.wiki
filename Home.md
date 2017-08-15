@@ -1,1 +1,1 @@
-Информация по нодам доступна на странице [Nodes](https://github.com/mrclient/robotics_report/wiki/Nodes), информация о launch файлах - на странице [Launch](https://github.com/mrclient/robotics_report/wiki/Launch).
+Информация по нодам доступна на странице [Nodes](https://github.com/mrclient/robotics_report/wiki/Nodes), информация о launch файлах - на странице [Launch](https://github.com/mrclient/robotics_report/wiki/Launch), информация о ветках - на странице [Branches](https://github.com/mrclient/robotics_report/wiki/Branches).
